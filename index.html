@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educación Vial: El Camino Seguro</title>
+    <style>
+        :root {
+            --rojo: #ff3b30;
+            --amarillo: #ffcc00;
+            --verde: #4cd964;
+            --oscuro: #1c1c1e;
+            --blanco: #ffffff;
+            --gris-claro: #f2f2f7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--blanco);
+            color: var(--oscuro);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            border-bottom: 5px solid var(--verde);
+        }
+
+        h1 { margin: 0; font-size: 2.5rem; color: var(--oscuro); }
+        p.subtitle { color: #666; font-size: 1.1rem; }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .container { padding: 1rem; }
+        }
+
+        /* Sección de Información */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: var(--gris-claro);
+            border-left: 8px solid;
+        }
+
+        .card.rojo { border-color: var(--rojo); }
+        .card.amarillo { border-color: var(--amarillo); }
+        .card.verde { border-color: var(--verde); }
+
+        /* Simulador */
+        .simulator-container {
+            background: #333;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 4px solid var(--oscuro);
+            margin-top: 2rem;
+        }
+
+        .road {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            height: 100px;
+            background: #444;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            border-top: 2px dashed #fff;
+            border-bottom: 2px dashed #fff;
+        }
+
+        .traffic-light {
+            position: absolute;
+            left: 70%;
+            top: 20px;
+            background: #222;
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .light {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #444;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 600px) {
+            .traffic-light { left: 60%; scale: 0.8; }
+            .simulator-container { height: 200px; }
+        }
+
+        .light.active-red { background: var(--rojo); box-shadow: 0 0 15px var(--rojo); }
+        .light.active-yellow { background: var(--amarillo); box-shadow: 0 0 15px var(--amarillo); }
+        .light.active-green { background: var(--verde); box-shadow: 0 0 15px var(--verde); }
+
+        .car {
+            width: 80px;
+            height: 40px;
+            position: absolute;
+            left: -100px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Cpath d='M10 30 Q 10 10 30 10 L 70 10 Q 90 10 90 30 L 95 35 Q 95 45 85 45 L 15 45 Q 5 45 5 35 Z' fill='%233498db'/%3E%3Crect x='15' y='15' width='20' height='10' rx='2' fill='white' opacity='0.6'/%3E%3Crect x='45' y='15' width='30' height='10' rx='2' fill='white' opacity='0.6'/%3E%3Ccircle cx='25' cy='45' r='7' fill='%23000'/%3E%3Ccircle cx='75' cy='45' r='7' fill='%23000'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            transition: filter 0.3s;
+        }
+
+        .controls {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .status-msg {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Cultura y Educación Vial</h1>
+    <p class="subtitle">Manejar correctamente es un compromiso con la vida.</p>
+</header>
+
+<div class="container">
+    <section class="info-grid">
+        <div class="card rojo">
+            <h3>Pare (Rojo)</h3>
+            <p>Indica detención obligatoria. Respetar esta señal evita colisiones frontales y protege al peatón en el cruce.</p>
+        </div>
+        <div class="card amarillo">
+            <h3>Prevención (Amarillo)</h3>
+            <p>Anuncia el cambio a rojo. No es para acelerar; es para prepararse a detener la marcha de forma segura.</p>
+        </div>
+        <div class="card verde">
+            <h3>Siga (Verde)</h3>
+            <p>Permite el paso, pero siempre con precaución y verificando que el cruce esté despejado.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Simulador de Flujo Correcto</h2>
+        <p>Observa cómo los vehículos fluyen sin accidentes cuando todos respetan el semáforo sincrónicamente.</p>
+        
+        <div class="status-msg" id="status-text">Cargando simulador...</div>
+
+        <div class="simulator-container" id="sim-area">
+            <div class="traffic-light">
+                <div id="light-red" class="light"></div>
+                <div id="light-yellow" class="light"></div>
+                <div id="light-green" class="light"></div>
+            </div>
+            <div class="road">
+                <!-- Los autos se generarán aquí -->
+            </div>
+        </div>
+        <div class="controls">
+            <p><i>El simulador cambia automáticamente siguiendo las leyes de tránsito.</i></p>
+        </div>
+    </section>
+</div>
+
+<script>
+    const road = document.querySelector('.road');
+    const statusText = document.getElementById('status-text');
+    const lights = {
+        red: document.getElementById('light-red'),
+        yellow: document.getElementById('light-yellow'),
+        green: document.getElementById('light-green')
+    };
+
+    let currentLight = 'green';
+    let cars = [];
+    
+    // Ciclo del semáforo mejorado
+    function trafficCycle() {
+        if (currentLight === 'green') {
+            setTimeout(() => { currentLight = 'yellow'; updateUI(); trafficCycle(); }, 5000);
+        } else if (currentLight === 'yellow') {
+            setTimeout(() => { currentLight = 'red'; updateUI(); trafficCycle(); }, 2000);
+        } else {
+            setTimeout(() => { currentLight = 'green'; updateUI(); trafficCycle(); }, 5000);
+        }
+    }
+
+    function updateUI() {
+        Object.values(lights).forEach(l => l.className = 'light');
+        if (currentLight === 'green') {
+            lights.green.classList.add('active-green');
+            statusText.innerText = "Siga: El tráfico fluye con normalidad.";
+            statusText.style.color = "var(--verde)";
+        } else if (currentLight === 'yellow') {
+            lights.yellow.classList.add('active-yellow');
+            statusText.innerText = "Precaución: Reduciendo velocidad...";
+            statusText.style.color = "var(--amarillo)";
+        } else if (currentLight === 'red') {
+            lights.red.classList.add('active-red');
+            statusText.innerText = "Alto: Respetando el paso de otros.";
+            statusText.style.color = "var(--rojo)";
+        }
+    }
+    
+    trafficCycle();
+    updateUI();
+
+    // Lógica de los Vehículos
+    function createCar() {
+        const carEl = document.createElement('div');
+        carEl.className = 'car';
+        // Color aleatorio para el coche usando filtro
+        carEl.style.filter = `hue-rotate(${Math.random() * 360}deg)`;
+        road.appendChild(carEl);
+
+        let carObj = {
+            element: carEl,
+            pos: -100,
+            speed: 4 + Math.random() * 2,
+            targetSpeed: 4 + Math.random() * 2
+        };
+        cars.push(carObj);
+    }
+
+    function animate() {
+        const simWidth = document.getElementById('sim-area').offsetWidth;
+        const stopLine = simWidth * 0.6;
+
+        cars.forEach((car, index) => {
+            const distanceToStop = stopLine - car.pos;
+            
+            // Lógica de frenado y seguimiento
+            let desiredSpeed = car.targetSpeed;
+
+            if ((currentLight === 'red' || currentLight === 'yellow') && distanceToStop > 0 && distanceToStop < 200) {
+                desiredSpeed = 0;
+            }
+
+            // Suavizar cambio de velocidad
+            car.speed += (desiredSpeed - car.speed) * 0.05;
+            car.pos += car.speed;
+            car.element.style.left = car.pos + 'px';
+
+            if (car.pos > simWidth + 100) {
+                car.element.remove();
+                cars.splice(index, 1);
+            }
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    // Generar autos periódicamente
+    setInterval(() => {
+        if (cars.length < 5) createCar();
+    }, 2000);
+
+    animate();
+</script>
+
+</body>
+</html>
